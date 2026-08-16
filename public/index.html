@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ELITE Barbershop — Toshkentdagi zamonaviy sartaroshxona</title>
+<meta name="description" content="ELITE Barbershop — zamonaviy soch turmaklari, tajribali masterlar, onlayn navbat, karta orqali to'lov va uyga chiqadigan xizmat. Har kuni 08:00–20:00.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="ELITE Barbershop">
+<meta property="og:description" content="Onlayn navbat, uyga xizmat, karta orqali to'lov.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#" class="brand">
+      <img src="/img/logo.svg" alt="ELITE" width="38" height="38">
+      <span>ELITE<small>BARBERSHOP</small></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#services" data-i18n="nav.services">Xizmatlar</a>
+      <a href="#barbers" data-i18n="nav.barbers">Sartaroshlar</a>
+      <a href="#homeservice" data-i18n="nav.home">Uyga xizmat</a>
+      <a href="#booking" data-i18n="nav.booking">Bron qilish</a>
+      <a href="#location" data-i18n="nav.location">Manzil</a>
+      <a href="#reviews" data-i18n="nav.reviews">Sharhlar</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="checkBtn" data-ic="search" data-i18n-title="nav.check" aria-label="Check booking"></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme"></button>
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="langBtn" aria-label="Language">
+          <span id="langShort">UZ</span><i data-ic="chevron" class="chev"></i>
+        </button>
+        <div class="lang-menu">
+          <button data-lang="uz">O'zbekcha</button>
+          <button data-lang="ru">Русский</button>
+          <button data-lang="en">English</button>
+        </div>
+      </div>
+      <a href="#booking" class="btn btn-primary btn-sm nav-book" data-i18n="nav.book">Navbat olish</a>
+      <button class="icon-btn burger" id="burger" data-ic="menu" aria-label="Menu"></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <a href="#" class="brand"><img src="/img/logo.svg" alt="" width="38" height="38"><span>ELITE<small>BARBERSHOP</small></span></a>
+    <button class="icon-btn" id="drawerX" data-ic="close" aria-label="Close"></button>
+  </div>
+  <nav>
+    <a href="#services"><i data-ic="scissors"></i><span data-i18n="nav.services">Xizmatlar</span></a>
+    <a href="#barbers"><i data-ic="users"></i><span data-i18n="nav.barbers">Sartaroshlar</span></a>
+    <a href="#homeservice"><i data-ic="home"></i><span data-i18n="nav.home">Uyga xizmat</span></a>
+    <a href="#booking"><i data-ic="calendar"></i><span data-i18n="nav.booking">Bron qilish</span></a>
+    <a href="#location"><i data-ic="pin"></i><span data-i18n="nav.location">Manzil</span></a>
+    <a href="#reviews"><i data-ic="star"></i><span data-i18n="nav.reviews">Sharhlar</span></a>
+  </nav>
+  <div class="drawer-foot">
+    <a href="#booking" class="btn btn-primary btn-lg btn-block" data-i18n="nav.book">Navbat olish</a>
+    <button class="btn btn-soft btn-block" id="drawerCheck"><i data-ic="search"></i><span data-i18n="nav.check">Bronni tekshirish</span></button>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i data-ic="sparkle"></i><span data-i18n="hero.badge">Toshkentdagi №1 barbershop · 2026</span></span>
+      <h1 data-i18n="hero.title">Sochingiz — <span class="grad">obro'yingiz</span></h1>
+      <p class="lead" data-i18n="hero.lead">Zamonaviy turmaklar, tajribali masterlar, onlayn navbat va uyingizga chiqadigan xizmat.</p>
+      <div class="hero-cta">
+        <a href="#booking" class="btn btn-primary btn-lg" data-i18n="hero.cta1">Navbat olish</a>
+        <a href="#services" class="btn btn-ghost btn-lg" data-i18n="hero.cta2">Narxlarni ko'rish</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12 400+</b><span data-i18n="hero.s1">Mamnun mijoz</span></div>
+        <div><b>6</b><span data-i18n="hero.s2">Master</span></div>
+        <div><b>3</b><span data-i18n="hero.s3">Filial</span></div>
+        <div><b>4.9<i data-ic="star" class="gold fill"></i></b><span data-i18n="hero.s4">Reyting</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <h4 data-i18n="hero.card">Bugungi mashhur xizmatlar</h4>
+        <div id="heroPopular"></div>
+      </div>
+      <div class="badge-live"><span class="dot"></span><span data-i18n="hero.live">Hozir 3 ta bo'sh vaqt bor</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee"><div class="marquee-in" id="marquee"></div></div>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="svc.eyebrow">Menyu va narxlar</span>
+      <h2 class="sec-title" data-i18n="svc.title">2026-ning eng zamonaviy turmaklari</h2>
+      <p class="sec-sub" data-i18n="svc.sub">Har bir xizmat narxi va davomiyligi bilan.</p>
+    </div>
+    <div class="tabs" id="svcTabs">
+      <button class="tab on" data-cat="all"     data-i18n="svc.all">Barchasi</button>
+      <button class="tab" data-cat="haircut"    data-i18n="svc.haircut">Soch olish</button>
+      <button class="tab" data-cat="beard"      data-i18n="svc.beard">Soqol</button>
+      <button class="tab" data-cat="styling"    data-i18n="svc.styling">Rang va styling</button>
+      <button class="tab" data-cat="care"       data-i18n="svc.care">Parvarish</button>
+      <button class="tab" data-cat="combo"      data-i18n="svc.combo">Kombo</button>
+    </div>
+    <div class="cards" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ================= BARBERS ================= -->
+<section id="barbers" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="brb.eyebrow">Bizning jamoa</span>
+      <h2 class="sec-title" data-i18n="brb.title">Masterlarimiz bilan tanishing</h2>
+      <p class="sec-sub" data-i18n="brb.sub">Ish vaqti 08:00–20:00.</p>
+    </div>
+    <div class="barbers" id="barberGrid"></div>
+  </div>
+</section>
+
+<!-- ================= HOME SERVICE ================= -->
+<section id="homeservice">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow"><i data-ic="car"></i><span data-i18n="home.eyebrow">Uyga xizmat</span></span>
+      <h2 class="sec-title" data-i18n="home.title">Master o'zi <span class="grad">uyingizga</span> keladi</h2>
+      <p class="sec-sub sec-sub-left" data-i18n="home.sub">Barcha asboblar bilan belgilangan vaqtda keladi.</p>
+      <div class="feat-list">
+        <div class="feat"><div class="ic" data-ic="car"></div><div><b data-i18n="home.f1">Toshkent bo'ylab</b><span data-i18n="home.f1d"></span></div></div>
+        <div class="feat"><div class="ic" data-ic="shield"></div><div><b data-i18n="home.f2">Steril asboblar</b><span data-i18n="home.f2d"></span></div></div>
+        <div class="feat"><div class="ic" data-ic="users"></div><div><b data-i18n="home.f3">Oilaviy chegirma</b><span data-i18n="home.f3d"></span></div></div>
+        <div class="feat"><div class="ic" data-ic="card"></div><div><b data-i18n="home.f4">To'lov qulay</b><span data-i18n="home.f4d"></span></div></div>
+      </div>
+      <button class="btn btn-primary btn-lg" id="homeCta"><i data-ic="home"></i><span data-i18n="home.cta">Uyga master chaqirish</span></button>
+    </div>
+
+    <div class="panel reveal">
+      <h3 data-i18n="home.pt">Uyga xizmat sharti</h3>
+      <div class="summary summary-top">
+        <div class="sum-row"><span data-i18n="home.p1">Minimal buyurtma</span><b>80 000 so'm</b></div>
+        <div class="sum-row"><span data-i18n="home.p2">Yo'l haqi</span><b>50 000 so'm</b></div>
+        <div class="sum-row"><span data-i18n="home.p3">Ish vaqti</span><b>08:00 – 20:00</b></div>
+        <div class="sum-row"><span data-i18n="home.p4">Oldindan yozilish</span><b data-i18n="home.p4v">Kamida 2 soat oldin</b></div>
+      </div>
+      <div class="chips">
+        <span class="chip">Chilonzor</span><span class="chip">Yunusobod</span><span class="chip">Sergeli</span>
+        <span class="chip">Mirzo Ulug'bek</span><span class="chip">Shayxontohur</span><span class="chip">Yakkasaroy</span>
+        <span class="chip">Olmazor</span><span class="chip">Uchtepa</span><span class="chip">Bektemir</span>
+        <span class="chip">Mirobod</span><span class="chip">Yashnobod</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section id="booking" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="bk.eyebrow">Onlayn navbat</span>
+      <h2 class="sec-title" data-i18n="bk.title">3 daqiqada bron qiling</h2>
+      <p class="sec-sub" data-i18n="bk.sub">Xizmat va masterni tanlang, vaqtni belgilang va onlayn to'lang.</p>
+    </div>
+
+    <div class="wizard reveal">
+      <div class="steps" id="steps">
+        <div class="step on" data-s="1"><b>1</b><span data-i18n="bk.step1">Xizmat</span></div>
+        <div class="step" data-s="2"><b>2</b><span data-i18n="bk.step2">Master</span></div>
+        <div class="step" data-s="3"><b>3</b><span data-i18n="bk.step3">Vaqt</span></div>
+        <div class="step" data-s="4"><b>4</b><span data-i18n="bk.step4">Ma'lumot</span></div>
+        <div class="step" data-s="5"><b>5</b><span data-i18n="bk.step5">To'lov</span></div>
+      </div>
+
+      <div class="wiz-body">
+        <!-- STEP 1 -->
+        <div class="wiz-pane on" data-p="1">
+          <h3 class="wiz-title" data-i18n="bk.s1t">Qaysi xizmatlar kerak?</h3>
+          <p class="wiz-sub" data-i18n="bk.s1s"></p>
+          <div class="type-toggle">
+            <button class="pick on" data-type="shop">
+              <div class="ic" data-ic="shop"></div>
+              <div class="tx"><b data-i18n="bk.type_shop">Salonda</b><small data-i18n="bk.type_shop_d"></small></div>
+            </button>
+            <button class="pick" data-type="home">
+              <div class="ic" data-ic="home"></div>
+              <div class="tx"><b data-i18n="bk.type_home">Uyimga chiqsin</b><small data-i18n="bk.type_home_d"></small></div>
+            </button>
+          </div>
+          <div class="pick-grid" id="wizServices"></div>
+          <div class="wiz-bar" id="wizBar1"></div>
+          <div class="wiz-nav"><button class="btn btn-primary btn-block" data-next><span data-i18n="bk.next">Keyingi</span><i data-ic="arrow"></i></button></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="wiz-pane" data-p="2">
+          <h3 class="wiz-title" data-i18n="bk.s2t">Masterni tanlang</h3>
+          <p class="wiz-sub" data-i18n="bk.s2s"></p>
+          <div class="pick-grid" id="wizBarbers"></div>
+          <div class="wiz-nav">
+            <button class="btn btn-soft" data-prev data-i18n="bk.back">Orqaga</button>
+            <button class="btn btn-primary" data-next><span data-i18n="bk.next">Keyingi</span><i data-ic="arrow"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="wiz-pane" data-p="3">
+          <h3 class="wiz-title" data-i18n="bk.s3t">Sana va vaqt</h3>
+          <p class="wiz-sub" data-i18n="bk.s3s"></p>
+          <div class="dates" id="wizDates"></div>
+          <div class="slots" id="wizSlots"></div>
+          <div class="wiz-nav">
+            <button class="btn btn-soft" data-prev data-i18n="bk.back">Orqaga</button>
+            <button class="btn btn-primary" data-next><span data-i18n="bk.next">Keyingi</span><i data-ic="arrow"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="wiz-pane" data-p="4">
+          <h3 class="wiz-title" data-i18n="bk.s4t">Aloqa ma'lumotlari</h3>
+          <p class="wiz-sub" data-i18n="bk.s4s"></p>
+          <div class="row2">
+            <div class="field" id="fName">
+              <label data-i18n="bk.name">Ismingiz</label>
+              <input id="inName" data-i18n-ph="bk.name_ph" autocomplete="name">
+              <span class="err" data-i18n="bk.name">Ismingiz</span>
+            </div>
+            <div class="field" id="fPhone">
+              <label data-i18n="bk.phone">Telefon raqam</label>
+              <input id="inPhone" value="+998 " inputmode="tel" autocomplete="tel">
+              <span class="err">+998 XX XXX XX XX</span>
+            </div>
+          </div>
+          <div class="field hidden" id="fAddr">
+            <label data-i18n="bk.addr">To'liq manzil</label>
+            <input id="inAddr" data-i18n-ph="bk.addr_ph">
+            <span class="err" data-i18n="bk.addr_ph"></span>
+          </div>
+          <div class="field">
+            <label data-i18n="bk.note">Izoh</label>
+            <textarea id="inNote" data-i18n-ph="bk.note_ph"></textarea>
+          </div>
+          <div class="wiz-nav">
+            <button class="btn btn-soft" data-prev data-i18n="bk.back">Orqaga</button>
+            <button class="btn btn-primary" data-next><span data-i18n="bk.next">Keyingi</span><i data-ic="arrow"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="wiz-pane" data-p="5">
+          <h3 class="wiz-title" data-i18n="bk.s5t">Tasdiqlash va to'lov</h3>
+          <p class="wiz-sub" data-i18n="bk.s5s"></p>
+          <div class="summary" id="wizSummary"></div>
+          <div class="wiz-nav wiz-nav-col">
+            <button class="btn btn-primary btn-lg btn-block" id="payCardBtn"><i data-ic="card"></i><span data-i18n="bk.paycard">Karta bilan onlayn to'lash</span></button>
+            <button class="btn btn-ghost btn-block" id="payCashBtn"><i data-ic="cash"></i><span data-i18n="bk.paycash">Joyida naqd to'lash</span></button>
+            <button class="btn btn-soft btn-block" data-prev data-i18n="bk.back">Orqaga</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section id="location">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><i data-ic="pin"></i><span data-i18n="loc.eyebrow">Manzil</span></span>
+      <h2 class="sec-title" data-i18n="loc.title">Bizni toping</h2>
+      <p class="sec-sub" data-i18n="loc.sub">3 ta filial, har kuni 08:00–20:00.</p>
+    </div>
+    <div class="branch-grid" id="branchGrid"></div>
+    <div class="map-wrap reveal">
+      <iframe id="mapFrame" title="Xarita" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=69.13%2C41.20%2C69.36%2C41.37&layer=mapnik&marker=41.2856%2C69.2034"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="rev.eyebrow">Sharhlar</span>
+      <h2 class="sec-title" data-i18n="rev.title">Mijozlar nima deydi</h2>
+      <p class="sec-sub" data-i18n="rev.sub"></p>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+    <div class="center mt-24"><button class="btn btn-ghost" id="addRevBtn"><i data-ic="star"></i><span data-i18n="rev.add">Sharh qoldirish</span></button></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand foot-brand"><img src="/img/logo.svg" alt="" width="38" height="38"><span>ELITE<small>BARBERSHOP</small></span></a>
+        <p data-i18n="ft.about"></p>
+        <div class="socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" data-ic="instagram"></a>
+          <a href="https://t.me/elite_barber_bot" target="_blank" rel="noopener" aria-label="Telegram" data-ic="telegram"></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" data-ic="youtube"></a>
+          <a href="tel:+998712001212" aria-label="Phone" data-ic="phone"></a>
+        </div>
+      </div>
+      <div>
+        <h5 data-i18n="ft.menu">Sahifalar</h5>
+        <ul>
+          <li><a href="#services" data-i18n="nav.services"></a></li>
+          <li><a href="#barbers" data-i18n="nav.barbers"></a></li>
+          <li><a href="#homeservice" data-i18n="nav.home"></a></li>
+          <li><a href="#booking" data-i18n="nav.booking"></a></li>
+          <li><a href="/admin.html">Admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="ft.services">Xizmatlar</h5>
+        <ul id="footServices"></ul>
+      </div>
+      <div>
+        <h5 data-i18n="ft.contact">Aloqa</h5>
+        <ul>
+          <li><a href="tel:+998712001212">+998 71 200 12 12</a></li>
+          <li><a href="mailto:info@elitebarber.uz">info@elitebarber.uz</a></li>
+          <li><a href="https://t.me/elite_barber_bot" target="_blank" rel="noopener">@elite_barber_bot</a></li>
+        </ul>
+        <h5 class="mt-18" data-i18n="ft.hours">Ish vaqti</h5>
+        <p><span data-i18n="ft.everyday">Har kuni</span>: 08:00 – 20:00</p>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 ELITE Barbershop. <span data-i18n="ft.rights">Barcha huquqlar himoyalangan.</span></span>
+      <span data-i18n="ft.made">Mars IT School hakatoni uchun yaratilgan</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FAB ================= -->
+<div class="fab">
+  <a href="https://t.me/elite_barber_bot" target="_blank" rel="noopener" class="tg" title="Telegram bot" data-ic="telegram"></a>
+  <a href="tel:+998712001212" title="Call" data-ic="phone"></a>
+</div>
+
+<!-- Mobil pastki panel -->
+<div class="mobile-bar">
+  <a href="https://t.me/elite_barber_bot" target="_blank" rel="noopener" class="mb-ic tg" aria-label="Telegram" data-ic="telegram"></a>
+  <a href="tel:+998712001212" class="mb-ic" aria-label="Call" data-ic="phone"></a>
+  <a href="#booking" class="btn btn-primary btn-block"><i data-ic="calendar"></i><span data-i18n="nav.book">Navbat olish</span></a>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div class="modal-bg" id="mPay">
+  <div class="modal">
+    <button class="icon-btn modal-x" data-close data-ic="close" aria-label="Close"></button>
+    <div id="payStep1">
+      <h3 data-i18n="pay.title">Karta ma'lumotlari</h3>
+      <p class="muted" data-i18n="pay.sub"></p>
+      <div class="credit-card" id="ccVisual">
+        <div class="cc-top"><div class="cc-chip"></div><div class="cc-brand" id="ccBrand">CARD</div></div>
+        <div class="cc-num" id="ccNum">•••• •••• •••• ••••</div>
+        <div class="cc-bot">
+          <div><small data-i18n="pay.holder">Karta egasi</small><span id="ccHolder">—</span></div>
+          <div><small data-i18n="pay.exp">Amal muddati</small><span id="ccExp">••/••</span></div>
+        </div>
+      </div>
+      <div class="pay-methods">
+        <div data-pm="uzcard">UZCARD</div><div data-pm="humo">HUMO</div><div data-pm="visa">VISA</div><div data-pm="mastercard">MC</div>
+      </div>
+      <div class="field" id="fCard">
+        <label data-i18n="pay.num">Karta raqami</label>
+        <input id="inCard" inputmode="numeric" placeholder="8600 0000 0000 0000" maxlength="19" autocomplete="cc-number">
+        <span class="err">16 xonali raqam</span>
+      </div>
+      <div class="row2">
+        <div class="field" id="fExp"><label data-i18n="pay.exp">Amal muddati</label><input id="inExp" placeholder="12/29" maxlength="5" inputmode="numeric"><span class="err">OO/YY</span></div>
+        <div class="field" id="fHolder"><label data-i18n="pay.holder">Karta egasi</label><input id="inHolder" placeholder="SARDOR ALIYEV" autocomplete="cc-name"></div>
+      </div>
+      <div class="summary"><div class="sum-row sum-total"><span data-i18n="bk.total">Jami</span><b id="payAmount">—</b></div></div>
+      <button class="btn btn-primary btn-lg btn-block" id="payGo"><span data-i18n="pay.send">To'lash</span></button>
+    </div>
+
+    <div id="payStep2" class="hidden">
+      <h3 data-i18n="pay.otp_t">SMS kodni kiriting</h3>
+      <p class="muted"><span id="otpPhone"></span> <span data-i18n="pay.otp_s"></span></p>
+      <div class="demo-hint"><i data-ic="info"></i><span data-i18n="pay.demo">Demo kod:</span> <b id="demoOtp">••••</b></div>
+      <div class="otp-boxes">
+        <input maxlength="1" inputmode="numeric" aria-label="1"><input maxlength="1" inputmode="numeric" aria-label="2">
+        <input maxlength="1" inputmode="numeric" aria-label="3"><input maxlength="1" inputmode="numeric" aria-label="4">
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="otpGo" data-i18n="pay.confirm">Tasdiqlash</button>
+      <button class="btn btn-soft btn-block mt-10" id="otpResend" data-i18n="pay.resend">Kodni qayta yuborish</button>
+    </div>
+
+    <div id="payStep3" class="hidden center">
+      <div class="success-ic" data-ic="check"></div>
+      <h3 data-i18n="pay.ok_t">To'lov muvaffaqiyatli!</h3>
+      <p class="muted" data-i18n="pay.ok_s"></p>
+      <div class="code-box"><small data-i18n="ok.code">Bron kodi</small><b id="okCode">—</b></div>
+      <div class="receipt" id="okReceipt"></div>
+      <button class="btn btn-primary btn-block" data-close data-i18n="pay.close">Yopish</button>
+      <button class="btn btn-soft btn-block mt-10" onclick="window.print()" data-i18n="pay.print">Chekni chop etish</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="mOk">
+  <div class="modal center">
+    <button class="icon-btn modal-x" data-close data-ic="close" aria-label="Close"></button>
+    <div class="success-ic" data-ic="check"></div>
+    <h3 data-i18n="ok.title">Bron qabul qilindi!</h3>
+    <p class="muted" data-i18n="ok.sub"></p>
+    <div class="code-box"><small data-i18n="ok.code">Bron kodi</small><b id="okCode2">—</b></div>
+    <div class="receipt" id="okInfo2"></div>
+    <button class="btn btn-primary btn-block" data-close data-i18n="pay.close">Yopish</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="mCheck">
+  <div class="modal">
+    <button class="icon-btn modal-x" data-close data-ic="close" aria-label="Close"></button>
+    <h3 data-i18n="chk.title">Bronni tekshirish</h3>
+    <p class="muted" data-i18n="chk.sub"></p>
+    <div class="field"><input id="inCode" placeholder="BRN-XXXXXX" class="upper"></div>
+    <button class="btn btn-primary btn-block" id="checkGo" data-i18n="chk.btn">Tekshirish</button>
+    <div id="checkResult" class="mt-18"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="mRev">
+  <div class="modal">
+    <button class="icon-btn modal-x" data-close data-ic="close" aria-label="Close"></button>
+    <h3 data-i18n="rev.add">Sharh qoldirish</h3>
+    <div class="field"><label data-i18n="rev.your">Ismingiz</label><input id="revName"></div>
+    <div class="field"><label data-i18n="nav.barbers">Master</label><select id="revBarber"></select></div>
+    <div class="field"><label data-i18n="rev.rating">Baho</label><div id="revStars" class="rev-stars"></div></div>
+    <div class="field"><label data-i18n="rev.text">Sharhingiz</label><textarea id="revText"></textarea></div>
+    <button class="btn btn-primary btn-block" id="revGo" data-i18n="rev.send">Yuborish</button>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script src="/js/icons.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/fallback.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

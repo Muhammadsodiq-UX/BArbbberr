@@ -1,0 +1,32 @@
+{
+  "name": "elite-barbershop",
+  "version": "2.0.0",
+  "description": "ELITE Barbershop — to'liq ishlaydigan sartaroshxona web sayti (booking, online to'lov, uyga xizmat, Telegram bot)",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "bot": "node bot/bot.js",
+    "build": "echo \"static build — hech narsa kerak emas\"",
+    "gen:fallback": "node scripts/gen-fallback.js"
+  },
+  "keywords": [
+    "barbershop",
+    "booking",
+    "uzbekistan",
+    "hackathon"
+  ],
+  "author": "Mars IT School Hackathon Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin panel — ELITE Barbershop</title>
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<script src="/js/icons.js"></script>
+<style>
+  body { padding-top: 0; }
+  .adm-nav { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid var(--border); background:var(--bg-2); position:sticky; top:0; z-index:20; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:24px 0; }
+  .kpi { padding:20px; border-radius:var(--radius-lg); background:var(--surface); border:1px solid var(--border); }
+  .kpi small { font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3); font-weight:800; }
+  .kpi b { display:block; font-size:29px; font-weight:900; margin-top:6px; letter-spacing:-.02em; }
+  .tbl { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .tbl th { text-align:left; padding:12px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3); border-bottom:1px solid var(--border); white-space:nowrap; }
+  .tbl td { padding:12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .tbl tr:hover td { background:var(--surface-2); }
+  .pill { display:inline-block; padding:4px 10px; border-radius:100px; font-size:11px; font-weight:800; }
+  .p-pending{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+  .p-confirmed{background:color-mix(in srgb,var(--info) 18%,transparent);color:var(--info)}
+  .p-done{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+  .p-cancelled{background:color-mix(in srgb,var(--err) 18%,transparent);color:var(--err)}
+  .p-paid{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+  .p-unpaid{background:var(--surface-2);color:var(--text-3)}
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  .toolbar input, .toolbar select { padding:10px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); }
+  .scrollx { overflow-x:auto; border-radius:var(--radius-lg); border:1px solid var(--border); background:var(--surface); }
+  .bar { height:9px; border-radius:100px; background:var(--surface-2); overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--gold-400),var(--gold-600)); }
+  .chart { display:flex; align-items:flex-end; gap:8px; height:150px; padding:16px; }
+  .chart div { flex:1; background:linear-gradient(180deg,var(--gold-400),var(--gold-600)); border-radius:8px 8px 3px 3px; position:relative; min-height:4px; }
+  .chart div span { position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-size:10px; color:var(--text-3); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .src{color:var(--text-3)}
+  @media(max-width:820px){ .grid2{grid-template-columns:1fr} }
+  @media(max-width:700px){
+    .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+    .kpi{padding:14px}
+    .kpi b{font-size:21px}
+    .kpi small{font-size:10px}
+    .adm-nav .brand span small{display:none}
+    .toolbar input,.toolbar select{flex:1;min-width:140px}
+    .tbl{font-size:12.5px;min-width:860px}
+    .tbl th,.tbl td{padding:9px}
+    .chart{height:120px}
+  }
+  @media(max-width:420px){ .kpis{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" style="display:grid;place-items:center;min-height:100svh;padding:20px">
+  <div class="panel" style="width:min(100%,400px)">
+    <div style="text-align:center;margin-bottom:22px">
+      <img src="/img/logo.svg" style="width:56px;margin:0 auto 12px" alt="">
+      <h3>Admin panel</h3>
+      <p style="color:var(--text-2);font-size:14px">ELITE Barbershop boshqaruvi</p>
+    </div>
+    <div class="field"><label>Parol</label><input type="password" id="pw" placeholder="admin123"></div>
+    <button class="btn btn-primary btn-block" id="loginGo">Kirish</button>
+    <p style="margin-top:14px;font-size:12.5px;color:var(--text-3);text-align:center">Demo parol: <b>admin123</b></p>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div id="panel" class="hidden">
+  <div class="adm-nav">
+    <div class="container" style="display:flex;align-items:center;gap:14px">
+      <a href="/" class="brand"><img src="/img/logo.svg" alt=""><span>ELITE<small>ADMIN</small></span></a>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="icon-btn" id="themeBtn" aria-label="Theme"></button>
+        <button class="icon-btn" id="refresh" data-ic="refresh" title="Yangilash"></button>
+        <button class="btn btn-soft btn-sm" id="logout"><i data-ic="logout"></i><span>Chiqish</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:60px">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="panel">
+        <h3 style="font-size:16px;margin-bottom:4px">Oxirgi 7 kun</h3>
+        <p style="font-size:13px;color:var(--text-2)">Kunlik bronlar soni</p>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:16px;margin-bottom:14px">Masterlar bo'yicha</h3>
+        <div id="byBarber"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:12px">Bronlar</h3>
+    <div class="toolbar">
+      <input id="q" placeholder="Kod, ism yoki telefon…">
+      <select id="fStatus">
+        <option value="all">Barcha statuslar</option>
+        <option value="pending">Kutilmoqda</option>
+        <option value="confirmed">Tasdiqlangan</option>
+        <option value="done">Bajarilgan</option>
+        <option value="cancelled">Bekor qilingan</option>
+      </select>
+      <input type="date" id="fDate">
+      <button class="btn btn-soft btn-sm" id="clearF">Tozalash</button>
+    </div>
+    <div class="scrollx">
+      <table class="tbl">
+        <thead><tr>
+          <th>Kod</th><th>Mijoz</th><th>Master</th><th>Sana / vaqt</th><th>Xizmatlar</th>
+          <th>Turi</th><th>Summa</th><th>To'lov</th><th>Status</th><th>Amal</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=n=>new Intl.NumberFormat('ru-RU').format(n);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+let TOKEN=store.get('admtok')||'';
+
+document.documentElement.setAttribute('data-theme', store.get('theme')||'dark');
+const updTheme=()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';
+  $('#themeBtn').innerHTML=ic(d?'moon':'sun');};
+updTheme();
+$('#themeBtn').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);store.set('theme',n);updTheme();};
+
+function toast(m,t='info'){const e=document.createElement('div');e.className='toast '+t;
+  e.innerHTML=ic(t==='ok'?'check':t==='err'?'alert':'info')+'<span>'+m+'</span>';
+  $('#toasts').appendChild(e);setTimeout(()=>e.remove(),3200);}
+
+const api=async(p,o={})=>{const r=await fetch(p,{headers:{'Content-Type':'application/json','x-admin-token':TOKEN},...o,
+  body:o.body?JSON.stringify(o.body):undefined});const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'Xatolik');return d;};
+
+$('#loginGo').onclick=async()=>{
+  try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({password:$('#pw').value})});
+    const d=await r.json(); if(!r.ok)throw new Error(d.error);
+    TOKEN=d.token; store.set('admtok',TOKEN); enter();
+  }catch(e){toast(e.message,'err');}
+};
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginGo').click();});
+$('#logout').onclick=()=>{store.del('admtok');location.reload();};
+$('#refresh').onclick=()=>{loadStats();loadRows();};
+['q','fStatus','fDate'].forEach(id=>$('#'+id).addEventListener('input',loadRows));
+$('#clearF').onclick=()=>{$('#q').value='';$('#fStatus').value='all';$('#fDate').value='';loadRows();};
+
+function enter(){$('#login').classList.add('hidden');$('#panel').classList.remove('hidden');loadStats();loadRows();}
+
+async function loadStats(){
+  try{
+    const s=await api('/api/admin/stats');
+    $('#kpis').innerHTML=`
+      <div class="kpi"><small>Bugungi bronlar</small><b>${s.todayCount}</b></div>
+      <div class="kpi"><small>Bugungi tushum</small><b style="color:var(--accent)">${fmt(s.todayIncome)}</b></div>
+      <div class="kpi"><small>Jami bronlar</small><b>${s.totalCount}</b></div>
+      <div class="kpi"><small>Onlayn to'langan</small><b style="color:var(--ok)">${fmt(s.paidIncome)}</b></div>
+      <div class="kpi"><small>Kutilmoqda</small><b style="color:var(--warn)">${s.pending}</b></div>
+      <div class="kpi"><small>Uyga xizmat</small><b>${s.homeOrders}</b></div>`;
+    const max=Math.max(1,...s.last7.map(d=>d.cnt));
+    $('#chart').innerHTML=s.last7.length?s.last7.map(d=>
+      `<div style="height:${Math.max(6,d.cnt/max*100)}%" title="${d.date}: ${d.cnt}"><span>${d.date.slice(8)}</span></div>`).join('')
+      :'<p style="color:var(--text-3);font-size:13px">Ma\'lumot yo\'q</p>';
+    const mx=Math.max(1,...s.byBarber.map(b=>b.cnt));
+    $('#byBarber').innerHTML=s.byBarber.map(b=>`
+      <div style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;font-size:13.5px"><b>${b.name}</b><span>${b.cnt} · ${fmt(b.sum)}</span></div>
+        <div class="bar"><i style="width:${b.cnt/mx*100}%"></i></div>
+      </div>`).join('');
+  }catch(e){ if(/Avtorizatsiya/.test(e.message)){store.del('admtok');location.reload();} }
+}
+
+async function loadRows(){
+  const qs=new URLSearchParams({q:$('#q').value,status:$('#fStatus').value,date:$('#fDate').value});
+  try{
+    const rows=await api('/api/admin/bookings?'+qs);
+    $('#rows').innerHTML=rows.map(b=>`
+      <tr>
+        <td><b>${b.code}</b><br><small class="src">${b.source==='telegram'?'Telegram':'Web'}</small></td>
+        <td>${b.customer_name}<br><small style="color:var(--text-3)">${b.phone}</small></td>
+        <td>${b.barber_name||'—'}</td>
+        <td>${b.date}<br><b>${b.time}</b> <small style="color:var(--text-3)">(${b.duration}′)</small></td>
+        <td style="max-width:220px">${b.services.join(', ')}</td>
+        <td>${b.type==='home'?'Uyga<br><small style="color:var(--text-3)">'+(b.address||'')+'</small>':'Salon'}</td>
+        <td><b>${fmt(b.total)}</b></td>
+        <td><span class="pill p-${b.payment_status}">${b.payment_status==='paid'?'To\'langan':b.payment_status==='refunded'?'Qaytarilgan':'Naqd'}</span></td>
+        <td><span class="pill p-${b.status}">${({pending:'Kutilmoqda',confirmed:'Tasdiqlangan',done:'Bajarildi',cancelled:'Bekor'})[b.status]}</span></td>
+        <td>
+          <select onchange="setStatus(${b.id},this.value)" style="padding:6px 8px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);font-size:12px">
+            <option ${b.status==='pending'?'selected':''} value="pending">Kutilmoqda</option>
+            <option ${b.status==='confirmed'?'selected':''} value="confirmed">Tasdiqlash</option>
+            <option ${b.status==='done'?'selected':''} value="done">Bajarildi</option>
+            <option ${b.status==='cancelled'?'selected':''} value="cancelled">Bekor qilish</option>
+          </select>
+        </td>
+      </tr>`).join('')||`<tr><td colspan="10" style="text-align:center;padding:40px;color:var(--text-3)">Bron topilmadi</td></tr>`;
+    hydrateIcons($('#rows'));
+  }catch(e){toast(e.message,'err');}
+}
+
+window.setStatus=async(id,status)=>{
+  try{await api('/api/admin/bookings/'+id,{method:'PATCH',body:{status}});toast('Status yangilandi','ok');loadStats();loadRows();}
+  catch(e){toast(e.message,'err');}
+};
+
+if(TOKEN) enter();
+setInterval(()=>{ if(TOKEN && !$('#panel').classList.contains('hidden')){loadStats();loadRows();} }, 30000);
+</script>
+</body>
+</html>
